@@ -1,9 +1,10 @@
-import { HandTracker, listCameras, JOINT_NAMES } from "./tracker.js?v=6";
-import { drawOverlay } from "./overlay.js?v=6";
+import { HandTracker, listCameras, JOINT_NAMES } from "./tracker.js?v=7";
+import { drawOverlay } from "./overlay.js?v=7";
 import { HandView3D } from "./view3d.js";
-import { FingerFire } from "./fire.js?v=6";
-import { FingerFlowers } from "./flowers.js?v=6";
-import { HandPuppets } from "./puppets.js?v=6";
+import { FingerFire } from "./fire.js?v=7";
+import { FingerFlowers } from "./flowers.js?v=7";
+import { HandPuppets } from "./puppets.js?v=7";
+import { StackBlocks } from "./blocks.js?v=7";
 
 const $ = (id) => document.getElementById(id);
 const video = $("video");
@@ -22,6 +23,8 @@ const flowerCanvas = $("flowers");
 const flowers = new FingerFlowers(flowerCanvas);
 const puppetCanvas = $("puppets");
 const puppets = new HandPuppets(puppetCanvas);
+const blockCanvas = $("blocks");
+const blocks = new StackBlocks(blockCanvas);
 // Glinda Mode swaps fire for flowers; the Fire switch turns whichever effect is active on or off.
 function applyEffects() {
   const on = $("fireOn").checked, glinda = $("glinda").checked;
@@ -29,8 +32,14 @@ function applyEffects() {
   flowers.enabled = on && glinda;
   fire.allFingers = flowers.allFingers = $("fireAll").checked;
   puppets.enabled = $("puppetsOn").checked;
+  blocks.enabled = $("blocksOn").checked;
+  $("blocksReset").hidden = !blocks.enabled;
 }
-["fireOn", "glinda", "fireAll", "puppetsOn"].forEach((id) => $(id).addEventListener("change", applyEffects));
+["fireOn", "glinda", "fireAll", "puppetsOn", "blocksOn"].forEach((id) => $(id).addEventListener("change", applyEffects));
+// Puppets would cover the fingers you pinch blocks with, so the two take turns.
+$("puppetsOn").addEventListener("change", (e) => { if (e.target.checked) { $("blocksOn").checked = false; applyEffects(); } });
+$("blocksOn").addEventListener("change", (e) => { if (e.target.checked) { $("puppetsOn").checked = false; applyEffects(); } });
+$("blocksReset").addEventListener("click", () => blocks.reset());
 applyEffects();
 
 // Public API for later steps (lines, sound) and for poking at in the console:
@@ -45,6 +54,7 @@ window.handy = {
     return () => tracker.removeEventListener("frame", h);
   },
   tracker,
+  blocks,
   JOINT_NAMES,
 };
 
@@ -59,6 +69,8 @@ tracker.addEventListener("frame", (e) => {
     flowerCanvas.height = frame.height;
     puppetCanvas.width = frame.width;
     puppetCanvas.height = frame.height;
+    blockCanvas.width = frame.width;
+    blockCanvas.height = frame.height;
     $("stage").style.aspectRatio = `${frame.width} / ${frame.height}`;
   }
   // Puppets cover the hands, so the skeleton is hidden while they are on.
@@ -67,6 +79,7 @@ tracker.addEventListener("frame", (e) => {
   fire.update(frame);
   flowers.update(frame);
   puppets.update(frame);
+  blocks.update(frame);
 });
 
 // Text readout at ~10 Hz so it stays readable.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Handy</title>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <script type="importmap">
     {
       "imports": {
@@ -22,6 +22,8 @@
     <label class="toggle glinda"><input type="checkbox" id="glinda"> Glinda Mode</label>
     <label class="toggle"><input type="checkbox" id="fireAll"> All fingers</label>
     <label class="toggle puppet"><input type="checkbox" id="puppetsOn"> Puppets</label>
+    <label class="toggle blocks"><input type="checkbox" id="blocksOn"> Blocks</label>
+    <button id="blocksReset" class="small" hidden>Reset blocks</button>
     <span id="fps"></span>
   </header>
 
@@ -32,8 +34,10 @@
       <canvas id="puppets" class="layer"></canvas>
       <canvas id="fire" class="layer"></canvas>
       <canvas id="flowers" class="layer"></canvas>
+      <canvas id="blocks" class="layer"></canvas>
       <div id="intro">
         <p>Tracks up to eight hands and every finger in 3D from your webcam. Video stays on your computer.</p>
+        <p>In Blocks mode, pinch your thumb and index finger to pick up a block, and open them to drop it.</p>
         <button id="start">Start camera</button>
         <p id="status"></p>
       </div>
@@ -45,6 +49,6 @@
     </aside>
   </main>
 
-  <script type="module" src="js/main.js?v=6"></script>
+  <script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

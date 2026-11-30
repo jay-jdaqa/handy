@@ -2,7 +2,7 @@
 // the thumb is the bottom jaw: the mouth opens as the thumb moves away from the
 // fingers. Googly eyes look the way the fingers point, and blink now and then.
 // Draws on its own canvas layer and animates every display frame.
-import { dist3 } from "./tracker.js?v=6";
+import { dist3 } from "./tracker.js?v=7";
 
 // One felt colour per hand id: [felt, shade, highlight].
 export const PUPPET_COLORS = [

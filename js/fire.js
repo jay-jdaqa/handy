@@ -1,6 +1,6 @@
 // Particle flames that pour out of fingertips. Draws on its own canvas layer,
 // animating every display frame so flames stay smooth between tracking frames.
-import { FINGERTIPS } from "./tracker.js?v=6";
+import { FINGERTIPS } from "./tracker.js?v=7";
 
 const MAX_PARTICLES = 2500;
 

@@ -1,5 +1,5 @@
 // Draws the green skeleton and red joints over the video, in screen space.
-import { CONNECTIONS, FINGERTIPS } from "./tracker.js?v=6";
+import { CONNECTIONS, FINGERTIPS } from "./tracker.js?v=7";
 
 export function drawOverlay(canvas, frame, { showLabels = true, showSkeleton = true } = {}) {
   const ctx = canvas.getContext("2d");
